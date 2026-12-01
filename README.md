@@ -8,12 +8,13 @@
 
 Autonomous Task Worker accepts a natural-language outcome, produces a constrained plan, executes typed local tools, recovers from a transient failure, and independently verifies the resulting ledger record before it reports completion.
 
-It is a deliberately narrow but genuine prototype for the **Autonomous AI Task Worker** internship assignment. It favors an auditable end-to-end workflow over a broad demo that merely claims autonomy.
-### Demo : [`here`](https://drive.google.com/file/d/1vUCAPyYU_jhFZiO5STRecJBXvfo2x4nk/view?usp=sharing)
+It favors a narrow, auditable end-to-end workflow over a broad demo that merely claims autonomy.
+
+**Demo:** [drive.google.com/file/d/1vUCAPyYU...](https://drive.google.com/file/d/1vUCAPyYU_jhFZiO5STRecJBXvfo2x4nk/view?usp=sharing)
 
 ## What it demonstrates
 
-| Assignment capability | Implementation |
+| Capability | Implementation |
 | --- | --- |
 | Understand the end goal | Groq planner, Gemini fallback, and an explicit offline fallback interpret a natural-language invoice request. |
 | Plan and act | A validated four-step plan: search, extract, write, verify. |
@@ -190,18 +191,10 @@ The suite covers API behavior, planner routing and validation, fallback secrecy,
 
 Next steps would be browser/computer-use adapters with URL allowlists and screenshot evidence, durable queued execution, role-based approval workflows, external secrets management, and a replayable evaluation suite for completion, recovery, verification, and unsafe-action rates.
 
-## Demo and submission checklist
-
-First follow [docs/usage-test.md](docs/usage-test.md) to install, use, and validate the worker. Then use [docs/demo-script.md](docs/demo-script.md) for the 90–120 second recording.
-
-Before submitting:
+## Development checks
 
 ```powershell
 uv run --cache-dir .uv-cache pytest
 uv run --cache-dir .uv-cache ruff check .
 uv run --cache-dir .uv-cache pyright
-git status
-git log --oneline --decorate -10
 ```
-
-Submit the repository link, demo video, architecture explanation, limitations, assumptions, and model/provider disclosure.
